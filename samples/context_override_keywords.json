@@ -1,0 +1,25 @@
+{
+  "state": {
+    "mailbox": {
+      "query": "in:inbox newer_than:7d",
+      "known_tenant_slugs": ["northstar"],
+      "known_contacts": [],
+      "emails": [
+        {
+          "id": "msg-ctx-1",
+          "thread_id": "t-ctx-1",
+          "from": "lead@prospect.com",
+          "to_addresses": ["founder@dataflowadvisory.com"],
+          "subject": "Northstar foundry expansion",
+          "body_text": "Interested in the foundry module.",
+          "body_html": "",
+          "date": "2026-05-30T17:00:00Z",
+          "labels": ["INBOX"]
+        }
+      ]
+    }
+  },
+  "context": {
+    "keyword_rules": [[["foundry", "northstar"], ["northstar"]]]
+  }
+}

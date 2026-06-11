@@ -1,0 +1,22 @@
+{
+  "state": {
+    "mailbox": {
+      "query": "in:inbox newer_than:2d",
+      "known_tenant_slugs": ["av-dawson"],
+      "known_contacts": [],
+      "emails": [
+        {
+          "id": "msg-skip-1",
+          "thread_id": "t-skip-1",
+          "from": "neil@av-dawson.com",
+          "to_addresses": ["founder@dataflowadvisory.com"],
+          "subject": "Personal — not for ingestion",
+          "body_text": "Private note.",
+          "body_html": "",
+          "date": "2026-05-30T13:00:00Z",
+          "labels": ["INBOX", "dfa:skip"]
+        }
+      ]
+    }
+  }
+}

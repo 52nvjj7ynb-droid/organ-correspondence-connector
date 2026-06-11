@@ -1,0 +1,22 @@
+{
+  "state": {
+    "mailbox": {
+      "query": "in:inbox newer_than:2d",
+      "known_tenant_slugs": ["ypz", "av-dawson"],
+      "known_contacts": [],
+      "emails": [
+        {
+          "id": "msg-ypz-1",
+          "thread_id": "t-ypz-1",
+          "from": "ruthgrierson@gmail.com",
+          "to_addresses": ["founder@dataflowadvisory.com"],
+          "subject": "Whitegates tenancy renewals",
+          "body_text": "Three renewals due this month — can the tracker flag them?",
+          "body_html": "",
+          "date": "2026-05-30T10:01:00Z",
+          "labels": ["INBOX"]
+        }
+      ]
+    }
+  }
+}

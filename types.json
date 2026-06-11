@@ -1,0 +1,95 @@
+{
+  "_README": "VENDORED snapshot of the shared connection-type vocabulary (the stud sizes) from Data-Flow-Advisory/orchestrator @ feat/drift-gate, plus the two new types this organ PROPOSES (marked `_proposed: true`). Conformance validates ports.json types against this file so the check is self-contained (no network in CI). The orchestrator ref was unreachable at build time (404 on both CONNECTORS.md and types.json) so the foundational scalars + domain types carried by sibling organs are vendored forward here unchanged; this organ ADDS `MailboxRef` and `DataRows`. All proposed types must be upstreamed into the canonical orchestrator types.json by the PR that lands them — see the PR body. Two organ ports connect iff their `type` matches. See CONNECTORS.md.",
+  "version": 1,
+  "vendored_from": "Data-Flow-Advisory/orchestrator@feat/drift-gate:types.json",
+  "types": {
+    "TenantContext": {
+      "desc": "A resolved tenant: identity, branding, provenance bag.",
+      "schema": {"tenant_id": "int", "slug": "str", "brand": "object", "provenance": "object"},
+      "produced_by_eg": ["organ-tenant"], "consumed_by_eg": ["organ-branding", "organ-system-blueprint"]
+    },
+    "InterviewTranscript": {
+      "desc": "Ordered Q&A pairs from a discovery interview.",
+      "schema": {"interview_id": "int", "qa": "array<{question:str,answer:str,asked_at:str}>"},
+      "produced_by_eg": ["organ-claude-service"], "consumed_by_eg": ["organ-fact-extractor", "organ-process-flow"]
+    },
+    "Blueprint": {
+      "desc": "The system blueprint: modules + integrations + current/recommended state.",
+      "schema": {"modules": "array<{name:str,integrations:array,screen_concept:str}>", "integrations": "array<{name:str,purpose:str}>"},
+      "produced_by_eg": ["organ-system-blueprint"], "consumed_by_eg": ["organ-solutions-engine", "organ-react-flow-blueprint", "organ-pdf-report"]
+    },
+    "AccountState": {
+      "desc": "A fleet account's pacing/quota state (the pace + drift gates' input).",
+      "schema": {"utilization_pct": "number", "resets_at": "str", "tier_cap_4h": "int"},
+      "produced_by_eg": ["organ-account-health"], "consumed_by_eg": ["organ-pace-gate", "organ-drift-gate", "organ-burn-pacing"]
+    },
+    "ClaimVerdict": {
+      "desc": "Whether a worker may claim work now, and why (gate output).",
+      "schema": {"allow": "bool", "reason": "str"},
+      "produced_by_eg": ["organ-pace-gate", "organ-drift-gate", "organ-queue-admission"], "consumed_by_eg": ["organ-claim-router"]
+    },
+    "ConformanceVerdict": {
+      "desc": "Whether an organ/output conforms + groundedness (self_metric shape).",
+      "schema": {"conforms": "bool", "confidence": "number", "reasons": "array"},
+      "produced_by_eg": ["organ-readiness"], "consumed_by_eg": []
+    },
+
+    "Bool": {
+      "_proposed": true,
+      "_proposed_by": "organ-ci-runner-health",
+      "desc": "PROPOSED foundational scalar: a JSON boolean. Primitives are the most reusable studs of all.",
+      "schema": "bool",
+      "produced_by_eg": ["organ-ci-runner-health", "organ-fleet-health"], "consumed_by_eg": []
+    },
+    "Int": {
+      "_proposed": true,
+      "_proposed_by": "organ-ci-runner-health",
+      "desc": "PROPOSED foundational scalar: a JSON integer (a count or whole-unit measure). Distinct from Number to keep counts honest vs. continuous measures.",
+      "schema": "int",
+      "produced_by_eg": ["organ-ci-runner-health", "organ-fleet-health"], "consumed_by_eg": []
+    },
+    "Number": {
+      "_proposed": true,
+      "_proposed_by": "organ-ci-runner-health",
+      "desc": "PROPOSED foundational scalar: a JSON number (int or float) — a continuous measure.",
+      "schema": "number",
+      "produced_by_eg": ["organ-ci-runner-health"], "consumed_by_eg": []
+    },
+    "Str": {
+      "_proposed": true,
+      "_proposed_by": "organ-ci-runner-health",
+      "desc": "PROPOSED foundational scalar: a JSON string (may be null where the organ contract allows).",
+      "schema": "str",
+      "produced_by_eg": ["organ-ci-runner-health", "organ-fleet-health"], "consumed_by_eg": []
+    },
+    "Timestamp": {
+      "_proposed": true,
+      "_proposed_by": "organ-ci-runner-health",
+      "desc": "PROPOSED reusable scalar: an ISO-8601 datetime string (may be null). Semantically distinct from Str — it is a clock value, the standard reference-clock wire (many organs take `state.now`).",
+      "schema": "str",
+      "produced_by_eg": ["organ-ci-runner-health", "organ-fleet-health"], "consumed_by_eg": ["organ-ci-runner-health", "organ-fleet-health"]
+    },
+    "StrList": {
+      "_proposed": true,
+      "_proposed_by": "organ-fleet-health",
+      "desc": "PROPOSED foundational collection: a JSON array of strings (the common shape for a list of human-readable issue / reason / message lines).",
+      "schema": "array<str>",
+      "produced_by_eg": ["organ-fleet-health"], "consumed_by_eg": []
+    },
+
+    "MailboxRef": {
+      "_proposed": true,
+      "_proposed_by": "organ-correspondence-connector",
+      "desc": "PROPOSED IO-seam type: a reference to a customer mailbox fused with the raw outcome of the adapter edge's Gmail poll AND the DB-directory facts the pure classifier needs. This is the wire BETWEEN the adapter edge (impure Gmail poll + tenant/contact directory reads) and the pure decider. `query` is the Gmail search window the adapter used (forward-going window, NOT bulk import); `emails` is the list of fetched raw emails (each carries id/thread_id/from/to_addresses/subject/body_text/body_html/date/labels); `fetch_error` is set when the poll failed (=> the decider emits an empty DataRows with fetch_ok=false). `known_tenant_slugs` is the injected set of slugs that resolve to a live tenant (null => the decider routes optimistically on the first candidate slug and the spine resolves); `known_contacts` is the injected KnownContact directory ({email_address, tenant_id, project_id} rows). The pure organ classifies each email into a structured row; it never performs the poll or the DB reads itself (CONNECTORS.md: an organ is handed its facts in state).",
+      "schema": {"query": "str", "emails": "array<{id:str,thread_id:str|null,from:str,to_addresses:array,subject:str,body_text:str,body_html:str,date:str,labels:array|null}>", "fetch_error": "str|null", "known_tenant_slugs": "array<str>|null", "known_contacts": "array<{email_address:str,tenant_id:int|null,project_id:int|null}>"},
+      "produced_by_eg": ["organ-correspondence-connector"], "consumed_by_eg": ["organ-correspondence-connector"]
+    },
+    "DataRows": {
+      "_proposed": true,
+      "_proposed_by": "organ-correspondence-connector",
+      "desc": "PROPOSED structured-ingestion type: a table of structured items extracted from a source (here, classified correspondence). `rows` is the list of item dicts; `count` is len(rows); `fetch_ok` is false when the upstream fetch failed (no rows). Each correspondence row carries the email's identity + body and its classification route: `classified_tenant_slug` (sender/keyword rule -> a slug the spine resolves to a tenant_id), `classified_tenant_id`/`classified_project_id` (KnownContact rule -> already-resolved ids), `rule` in {sender, keyword, known_contact, default, error}, and `personal` (true => founder-personal, held for manual review — the spine must NOT fact-extract it). dfa:skip threads are dropped entirely (never a row). The spine consumes the rows to dedup + persist (IngestedEmail) + fact-extract the non-personal ones.",
+      "schema": {"rows": "array<object>", "count": "int", "fetch_ok": "bool"},
+      "produced_by_eg": ["organ-correspondence-connector"], "consumed_by_eg": ["organ-fact-extractor", "organ-ingested-email-store"]
+    }
+  }
+}

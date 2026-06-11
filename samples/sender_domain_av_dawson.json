@@ -1,0 +1,22 @@
+{
+  "state": {
+    "mailbox": {
+      "query": "in:inbox newer_than:2d",
+      "known_tenant_slugs": ["av-dawson", "yourpropertyzone", "dataflowadvisory"],
+      "known_contacts": [],
+      "emails": [
+        {
+          "id": "msg-avd-1",
+          "thread_id": "t-avd-1",
+          "from": "\"Neil McShane\" <neil@av-dawson.com>",
+          "to_addresses": ["founder@dataflowadvisory.com"],
+          "subject": "Quay 6 crane maintenance window",
+          "body_text": "Can we schedule the LOLER inspection for next Tuesday?",
+          "body_html": "<p>Can we schedule the LOLER inspection for next Tuesday?</p>",
+          "date": "2026-05-30T09:12:00Z",
+          "labels": ["INBOX", "IMPORTANT"]
+        }
+      ]
+    }
+  }
+}

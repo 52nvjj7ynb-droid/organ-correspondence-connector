@@ -1,0 +1,56 @@
+{
+  "state": {
+    "mailbox": {
+      "query": "in:inbox newer_than:2d",
+      "known_tenant_slugs": ["av-dawson", "yourpropertyzone", "dataflowadvisory"],
+      "known_contacts": [
+        {"email_address": "buyer@acme-procurement.com", "tenant_id": 7, "project_id": 21}
+      ],
+      "emails": [
+        {
+          "id": "",
+          "from": "ghost@nowhere.com",
+          "subject": "no id, dropped",
+          "body_text": "",
+          "labels": ["INBOX"]
+        },
+        {
+          "id": "mix-avd",
+          "thread_id": "t-mix-avd",
+          "from": "neil@av-dawson.com",
+          "to_addresses": [],
+          "subject": "Cobra incident debrief",
+          "body_text": "Debrief follows.",
+          "body_html": "",
+          "date": "2026-05-30T16:00:00Z",
+          "labels": ["INBOX"]
+        },
+        {
+          "id": "mix-kc",
+          "thread_id": "t-mix-kc",
+          "from": "buyer@acme-procurement.com",
+          "to_addresses": [],
+          "subject": "order",
+          "body_text": "quantities",
+          "labels": ["INBOX"]
+        },
+        {
+          "id": "mix-skip",
+          "from": "anyone@anywhere.com",
+          "subject": "skip me",
+          "body_text": "",
+          "labels": ["dfa:skip"]
+        },
+        {
+          "id": "mix-personal",
+          "thread_id": "t-mix-personal",
+          "from": "friend@gmail.com",
+          "to_addresses": [],
+          "subject": "lunch?",
+          "body_text": "free thursday?",
+          "labels": ["INBOX"]
+        }
+      ]
+    }
+  }
+}

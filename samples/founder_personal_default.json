@@ -1,0 +1,22 @@
+{
+  "state": {
+    "mailbox": {
+      "query": "in:inbox newer_than:2d",
+      "known_tenant_slugs": ["av-dawson", "ypz"],
+      "known_contacts": [],
+      "emails": [
+        {
+          "id": "msg-personal-1",
+          "thread_id": "t-personal-1",
+          "from": "newsletter@some-saas.io",
+          "to_addresses": ["founder@dataflowadvisory.com"],
+          "subject": "Your weekly digest",
+          "body_text": "Top stories this week.",
+          "body_html": "",
+          "date": "2026-05-30T14:00:00Z",
+          "labels": ["INBOX", "CATEGORY_PROMOTIONS"]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "state": {
+    "mailbox": {
+      "query": "in:inbox newer_than:2d",
+      "known_tenant_slugs": ["yourpropertyzone"],
+      "known_contacts": [],
+      "emails": [
+        {
+          "id": "msg-fallthrough-1",
+          "thread_id": "t-fallthrough-1",
+          "from": "ops@gliderol.co.uk",
+          "to_addresses": ["founder@dataflowadvisory.com"],
+          "subject": "Roller shutter spec",
+          "body_text": "Spec sheet attached.",
+          "body_html": "",
+          "date": "2026-05-30T15:00:00Z",
+          "labels": ["INBOX"]
+        }
+      ]
+    }
+  }
+}

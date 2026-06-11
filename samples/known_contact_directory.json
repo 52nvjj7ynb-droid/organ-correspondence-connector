@@ -1,0 +1,24 @@
+{
+  "state": {
+    "mailbox": {
+      "query": "in:inbox newer_than:2d",
+      "known_tenant_slugs": ["gliderol"],
+      "known_contacts": [
+        {"email_address": "buyer@acme-procurement.com", "tenant_id": 7, "project_id": 21}
+      ],
+      "emails": [
+        {
+          "id": "msg-kc-1",
+          "thread_id": "t-kc-1",
+          "from": "Jane Buyer <buyer@acme-procurement.com>",
+          "to_addresses": ["founder@dataflowadvisory.com"],
+          "subject": "Re: quarterly order",
+          "body_text": "Confirming the next order quantities.",
+          "body_html": "",
+          "date": "2026-05-30T12:00:00Z",
+          "labels": ["INBOX"]
+        }
+      ]
+    }
+  }
+}

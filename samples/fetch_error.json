@@ -1,0 +1,9 @@
+{
+  "state": {
+    "mailbox": {
+      "query": "in:inbox newer_than:2d",
+      "fetch_error": "Gmail poll failed: token expired",
+      "emails": []
+    }
+  }
+}

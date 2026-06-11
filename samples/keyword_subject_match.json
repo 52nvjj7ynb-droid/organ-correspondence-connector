@@ -1,0 +1,22 @@
+{
+  "state": {
+    "mailbox": {
+      "query": "in:inbox newer_than:2d",
+      "known_tenant_slugs": ["av-dawson"],
+      "known_contacts": [],
+      "emails": [
+        {
+          "id": "msg-kw-1",
+          "thread_id": "t-kw-1",
+          "from": "consultant@external-firm.com",
+          "to_addresses": ["founder@dataflowadvisory.com"],
+          "subject": "Notes on the AV Dawson competency hub",
+          "body_text": "Following our call about the competency hub rollout.",
+          "body_html": "",
+          "date": "2026-05-30T11:20:00Z",
+          "labels": ["INBOX"]
+        }
+      ]
+    }
+  }
+}

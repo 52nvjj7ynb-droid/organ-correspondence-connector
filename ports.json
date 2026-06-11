@@ -1,0 +1,10 @@
+{
+  "_README": "Typed ports manifest for the correspondence-connector organ — the Lego stud (see CONNECTORS.md in the orchestrator). `name` is the literal wiring address: the key decide() reads under `state` (inputs) / writes under `output` (outputs). `type` is a name from the shared vocabulary `types.json`. Two ports connect iff their `type` matches. This is an IO-adapter organ: the single `mailbox`/`items` pair is the IO seam's contract (poll a mailbox -> raw emails -> structured items); decide() is PURE and the Gmail poll lives in the adapter edge (adapter.py), which stamps the fetched emails + injected directory facts onto the MailboxRef envelope before handing it to decide(). The nested MailboxRef fields (emails, known_tenant_slugs, known_contacts, ...) are read OFF `mailbox`, not off `state`, so they are NOT separate ports.",
+  "organ": "organ-correspondence-connector",
+  "inputs": [
+    {"name": "mailbox", "type": "MailboxRef", "required": true}
+  ],
+  "outputs": [
+    {"name": "items", "type": "DataRows"}
+  ]
+}
